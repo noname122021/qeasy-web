@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Qeasy Control</title>
+  <meta name="description" content="Web Bluetooth controller for Qeasy H3102 stimulator.">
+  <link rel="stylesheet" href="app.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#090d14">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <main class="app-card">
+    <!-- Header: Status & Connection -->
+    <header class="header">
+      <div class="brand-status">
+        <span id="statusDot" class="dot"></span>
+        <h1 class="brand-title">QEASY</h1>
+        <span id="statusText" class="status-badge">Disconnected</span>
+      </div>
+      <button id="btnConnect" class="btn btn-connect">Connect</button>
+    </header>
+
+    <!-- Main Active Display: Circular Timer & Modes -->
+    <section class="display-section">
+      <div class="timer-widget">
+        <svg class="timer-svg" viewBox="0 0 160 160">
+          <circle class="circle-bg" cx="80" cy="80" r="70" />
+          <circle id="timerProgress" class="circle-bar" cx="80" cy="80" r="70" />
+        </svg>
+        <div class="timer-content">
+          <div id="timerText" class="timer-digits">20:00</div>
+          <div id="timerStatus" class="timer-state">Ready</div>
+        </div>
+      </div>
+
+      <!-- Duration Pills -->
+      <div class="duration-row">
+        <button class="pill" data-time="5">5m</button>
+        <button class="pill" data-time="10">10m</button>
+        <button class="pill active" data-time="20">20m</button>
+        <button class="pill" data-time="30">30m</button>
+      </div>
+    </section>
+
+    <!-- Mode Selector -->
+    <section class="control-group">
+      <label class="group-label">Stimulation Mode</label>
+      <div class="mode-grid">
+        <button class="mode-btn active" data-mode="1">Massage</button>
+        <button class="mode-btn" data-mode="2">Cupping</button>
+        <button class="mode-btn" data-mode="3">Acupuncture</button>
+        <button class="mode-btn" data-mode="4">Scraping</button>
+        <button class="mode-btn" data-mode="5">Tapping</button>
+        <button class="mode-btn" data-mode="6">Kneading</button>
+        <button class="mode-btn mode-span-2" data-mode="7">Combination</button>
+      </div>
+    </section>
+
+    <!-- Intensity Selector -->
+    <section class="control-group">
+      <div class="group-header">
+        <label class="group-label">Intensity</label>
+        <span id="lblIntensity" class="intensity-indicator">1 / 7</span>
+      </div>
+      <div class="intensity-row">
+        <button id="btnIntensityDec" class="step-btn" disabled>−</button>
+        <div class="gauge" id="levelGauge">
+          <div class="gauge-bar active" data-val="1"></div>
+          <div class="gauge-bar" data-val="2"></div>
+          <div class="gauge-bar" data-val="3"></div>
+          <div class="gauge-bar" data-val="4"></div>
+          <div class="gauge-bar" data-val="5"></div>
+          <div class="gauge-bar" data-val="6"></div>
+          <div class="gauge-bar" data-val="7"></div>
+        </div>
+        <button id="btnIntensityInc" class="step-btn">+</button>
+      </div>
+    </section>
+
+    <!-- Main Action Button -->
+    <div class="action-row">
+      <button id="btnToggleMassage" class="btn btn-main" disabled>
+        <span id="btnActionText">START</span>
+      </button>
+    </div>
+
+    <!-- Collapsible Diagnostic Log -->
+    <details class="diag-details">
+      <summary>BLE Logs / Diagnostics</summary>
+      <div class="diag-body">
+        <div class="diag-toolbar">
+          <button id="btnClearConsole" class="btn-xs">Clear</button>
+        </div>
+        <pre id="logTerminal" class="diag-console"></pre>
+      </div>
+    </details>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
