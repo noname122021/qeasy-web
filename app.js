@@ -73,7 +73,15 @@ async function toggleConnection() {
   }
 
   if (!navigator.bluetooth) {
-    alert('Web Bluetooth is not supported in this browser. Use Chrome on Android/PC or Bluefy on iOS.');
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isIOS) {
+      const bluefyUrl = 'bluefy://open?url=' + encodeURIComponent(location.href);
+      if (confirm('Web Bluetooth is not available in Safari.\n\nOpen this page in Bluefy browser?')) {
+        location.href = bluefyUrl;
+      }
+    } else {
+      alert('Web Bluetooth is not supported in this browser. Use Chrome or Edge.');
+    }
     return;
   }
 

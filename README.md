@@ -26,7 +26,7 @@ From the backplate label of the Qeasy M1:
 | :--- | :--- | :--- |
 | **Android** | Chrome, Edge, Brave | Native Web Bluetooth |
 | **macOS / Windows / Linux** | Chrome, Edge, Chromium | Native Web Bluetooth |
-| **iOS / iPadOS** | [Bluefy Browser](https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055) | Requires Web BLE polyfill browser due to WebKit restrictions |
+| **iOS / iPadOS** | [Bluefy Browser](https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055) | WebKit blocks Web Bluetooth; use Bluefy — [Open in Bluefy](bluefy://open?url=https://noname122021.github.io/qeasy-web/) |
 
 > **Requirement:** Web Bluetooth APIs require HTTPS (or `localhost` for development).
 
