@@ -86,6 +86,16 @@ async function toggleConnection() {
   }
 
   try {
+    // Check if Bluetooth adapter is available and enabled
+    if (navigator.bluetooth.getAvailability) {
+      const available = await navigator.bluetooth.getAvailability();
+      if (!available) {
+        alert('Bluetooth is turned off. Please enable Bluetooth in your device settings.');
+        log('Bluetooth adapter is off or unavailable', 'ERR');
+        return;
+      }
+    }
+
     log('Searching for Bluetooth device...', 'INFO');
     state.device = await navigator.bluetooth.requestDevice({
       filters: TARGET_NAMES,
@@ -95,7 +105,17 @@ async function toggleConnection() {
     state.device.addEventListener('gattserverdisconnected', onDisconnected);
     await connectGatt();
   } catch (err) {
-    log(`Connection error: ${err.message}`, 'ERR');
+    const msg = err.message || String(err);
+    log(`Connection error: ${msg}`, 'ERR');
+
+    // Show visible feedback — don't silently swallow errors
+    if (msg.includes('cancelled') || msg.includes('canceled')) {
+      // User closed the device picker — no need for alert
+    } else if (msg.includes('Bluetooth') || msg.includes('adapter')) {
+      alert('Bluetooth is turned off or unavailable. Enable it in Settings and try again.');
+    } else {
+      alert('Connection failed: ' + msg);
+    }
     disconnectDevice(false);
   }
 }
